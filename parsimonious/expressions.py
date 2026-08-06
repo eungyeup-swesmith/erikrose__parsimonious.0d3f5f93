@@ -85,11 +85,10 @@ def expression(callable, rule_name, grammar):
                       callable(text, pos, cache, error, grammar))
 
             if isinstance(result, int):
-                end, children = result, None
+                end, children = result + 1, None
             elif isinstance(result, tuple):
                 end, children = result
             else:
-                # Node or None
                 return result
             return Node(self, text, pos, end, children=children)
 
