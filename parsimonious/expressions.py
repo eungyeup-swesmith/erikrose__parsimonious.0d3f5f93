@@ -449,10 +449,10 @@ class Quantifier(Compound):
             qualifier = '?'
         elif self.min == 0 and self.max == float('inf'):
             qualifier = '*'
-        elif self.min == 1 and self.max == float('inf'):
-            qualifier = '+'
         elif self.max == float('inf'):
             qualifier = '{%d,}' % self.min
+        elif self.min == 1 and self.max == float('inf'):
+            qualifier = '+'
         elif self.min == 0:
             qualifier = '{,%d}' % self.max
         else:
