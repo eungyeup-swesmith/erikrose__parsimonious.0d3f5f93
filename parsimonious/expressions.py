@@ -432,13 +432,13 @@ class Quantifier(Compound):
         new_pos = pos
         children = []
         size = len(text)
-        while new_pos < size and len(children) < self.max:
+        while new_pos < size and len(children) <= self.max:
             node = self.members[0].match_core(text, new_pos, cache, error)
             if node is None:
-                break # no more matches
+                break
             children.append(node)
             length = node.end - node.start
-            if len(children) >= self.min and length == 0:  # Don't loop infinitely
+            if len(children) >= self.min and length == 0:
                 break
             new_pos += length
         if len(children) >= self.min:
