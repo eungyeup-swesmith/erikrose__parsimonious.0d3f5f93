@@ -325,7 +325,7 @@ class Compound(Expression):
 
     def __init__(self, *members, **kwargs):
         """``members`` is a sequence of expressions."""
-        super().__init__(kwargs.get('name', ''))
+        super().__init__(kwargs.get('name', 'member'))
         self.members = members
 
     def resolve_refs(self, rule_map):
