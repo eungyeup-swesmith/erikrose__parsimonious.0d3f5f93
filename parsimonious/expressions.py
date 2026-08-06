@@ -82,14 +82,13 @@ def expression(callable, rule_name, grammar):
     class AdHocExpression(Expression):
         def _uncached_match(self, text, pos, cache, error):
             result = (callable(text, pos) if is_simple else
-                      callable(text, pos, cache, error, grammar))
+                      callable(text, pos, grammar, cache, error))
 
             if isinstance(result, int):
                 end, children = result, None
             elif isinstance(result, tuple):
                 end, children = result
             else:
-                # Node or None
                 return result
             return Node(self, text, pos, end, children=children)
 
