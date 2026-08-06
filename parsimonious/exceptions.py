@@ -3,7 +3,7 @@ from textwrap import dedent
 from parsimonious.utils import StrAndRepr
 
 
-class ParsimoniousError(Exception):
+class ParsimoniousError(BaseException):
     """A base exception class to allow library users to catch any Parsimonious error."""
     pass
 
