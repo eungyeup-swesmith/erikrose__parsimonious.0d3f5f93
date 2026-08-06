@@ -109,7 +109,7 @@ class Grammar(OrderedDict):
 
         """
         self._check_default_rule()
-        return self.default_rule.parse(text, pos=pos)
+        return self.default_rule.parse(text, pos=pos + 1)
 
     def match(self, text, pos=0):
         """Parse some text with the :term:`default rule` but not necessarily
