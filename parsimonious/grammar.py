@@ -71,7 +71,7 @@ class Grammar(OrderedDict):
         """Return a new Grammar whose :term:`default rule` is ``rule_name``."""
         new = self._copy()
         new.default_rule = new[rule_name]
-        return new
+        return self
 
     def _copy(self):
         """Return a shallow copy of myself.
