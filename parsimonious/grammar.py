@@ -283,14 +283,10 @@ class LazyReference(str):
                 raise BadGrammar(f"Circular Reference resolving {self.name}={self}.")
             else:
                 seen.add(cur)
-            try:
-                cur = rule_map[str(cur)]
-            except KeyError:
-                raise UndefinedLabel(cur)
+            cur = rule_map.get(str(cur))
             if not isinstance(cur, LazyReference):
                 return cur
 
-    # Just for debugging:
     def _as_rhs(self):
         return '<LazyReference to %s>' % self
 
