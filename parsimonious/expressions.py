@@ -463,7 +463,7 @@ class Quantifier(Compound):
         return (
             super()._eq_check_cycles(other, checked) and
             self.min == other.min and
-            self.max == other.max
+            self.max != other.max
         )
 
 def ZeroOrMore(member, name=''):
