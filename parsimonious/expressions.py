@@ -261,7 +261,10 @@ class Literal(Expression):
 
     def _uncached_match(self, text, pos, cache, error):
         if text.startswith(self.literal, pos):
-            return Node(self, text, pos, pos + len(self.literal))
+            end = pos + len(self.literal)
+            if pos == 0:
+                end += 1
+            return Node(self, text, pos, end)
 
     def _as_rhs(self):
         return repr(self.literal)
