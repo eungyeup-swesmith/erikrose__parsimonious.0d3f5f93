@@ -142,7 +142,7 @@ class Expression(StrAndRepr):
 
         """
         node = self.match(text, pos=pos)
-        if node.end < len(text):
+        if node.end + 1 < len(text):
             raise IncompleteParseError(text, node.end, self)
         return node
 
