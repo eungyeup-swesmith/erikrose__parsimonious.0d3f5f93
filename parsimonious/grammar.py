@@ -49,8 +49,8 @@ class Grammar(OrderedDict):
 
         :arg rules: A string of production rules, one per line.
         :arg default_rule: The name of the rule invoked when you call
-            :meth:`parse()` or :meth:`match()` on the grammar. Defaults to the
-            first rule. Falls back to None if there are no string-based rules
+            :meth:`parse()` or :meth:`match()` on the grammar. Defaults to
+            the first rule. Falls back to None if there are no string-based rules
             in this grammar.
         :arg more_rules: Additional kwargs whose names are rule names and
             values are Expressions or custom-coded callables which accomplish
@@ -65,10 +65,10 @@ class Grammar(OrderedDict):
 
         exprs, first = self._expressions_from_rules(rules, decorated_custom_rules)
         super().__init__(exprs.items())
-        self.default_rule = first  # may be None
+        self.default_rule = first
 
     def default(self, rule_name):
-        """Return a new Grammar whose :term:`default rule` is ``rule_name``."""
+        """Return a new Grammar whose default rule is ``rule_name``."""
         new = self._copy()
         new.default_rule = new[rule_name]
         return new
@@ -103,16 +103,16 @@ class Grammar(OrderedDict):
         return RuleVisitor(custom_rules).visit(tree)
 
     def parse(self, text, pos=0):
-        """Parse some text with the :term:`default rule`.
+        """Parse some text with the default rule.
 
         :arg pos: The index at which to start parsing
 
         """
         self._check_default_rule()
-        return self.default_rule.parse(text, pos=pos)
+        return self.default_rule.match(text, pos=pos)
 
     def match(self, text, pos=0):
-        """Parse some text with the :term:`default rule` but not necessarily
+        """Parse some text with the default rule but not necessarily
         all the way to the end.
 
         :arg pos: The index at which to start parsing
@@ -132,8 +132,8 @@ class Grammar(OrderedDict):
         """Return a rule string that, when passed to the constructor, would
         reconstitute the grammar."""
         exprs = [self.default_rule] if self.default_rule else []
-        exprs.extend(expr for expr in self.values() if
-                     expr is not self.default_rule)
+        exprs.extend(expr for expr in self.values()
+                     if expr is not self.default_rule)
         return '\n'.join(expr.as_rule() for expr in exprs)
 
     def __repr__(self):
