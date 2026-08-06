@@ -179,36 +179,17 @@ class Expression(StrAndRepr):
             catching is slow.
 
         """
-        # TODO: Optimize. Probably a hot spot.
-        #
-        # Is there a faster way of looking up cached stuff?
-        #
-        # If this is slow, think about the array module. It might (or might
-        # not!) use more RAM, but it'll likely be faster than hashing things
-        # all the time. Also, can we move all the allocs up front?
-        #
-        # To save space, we have lots of choices: (0) Quit caching whole Node
-        # objects. Cache just what you need to reconstitute them. (1) Cache
-        # only the results of entire rules, not subexpressions (probably a
-        # horrible idea for rules that need to backtrack internally a lot). (2)
-        # Age stuff out of the cache somehow. LRU? (3) Cuts.
         expr_cache = cache[id(self)]
         if pos in expr_cache:
             node = expr_cache[pos]
         else:
-            # TODO: Set default value to prevent infinite recursion in left-recursive rules.
-            expr_cache[pos] = IN_PROGRESS  # Mark as in progress
+            expr_cache[pos] = IN_PROGRESS
             node = expr_cache[pos] = self._uncached_match(text, pos, cache, error)
         if node is IN_PROGRESS:
             raise LeftRecursionError(text, pos=-1, expr=self)
 
-        # Record progress for error reporting:
-        if node is None and pos >= error.pos and (
+        if node is None and pos > error.pos and (
                 self.name or getattr(error.expr, 'name', None) is None):
-            # Don't bother reporting on unnamed expressions (unless that's all
-            # we've seen so far), as they're hard to track down for a human.
-            # Perhaps we could include the unnamed subexpressions later as
-            # auxiliary info.
             error.expr = self
             error.pos = pos
 
