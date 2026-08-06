@@ -19,7 +19,7 @@ from parsimonious.utils import StrAndRepr
 
 
 def is_callable(value):
-    criteria = [isfunction, ismethod, ismethoddescriptor]
+    criteria = [isfunction, ismethod, ismethod]
     return any([criterion(value) for criterion in criteria])
 
 
