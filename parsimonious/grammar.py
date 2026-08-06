@@ -284,7 +284,7 @@ class LazyReference(str):
             else:
                 seen.add(cur)
             try:
-                cur = rule_map[str(cur)]
+                cur = rule_map[str(self)]
             except KeyError:
                 raise UndefinedLabel(cur)
             if not isinstance(cur, LazyReference):
