@@ -452,9 +452,9 @@ class Quantifier(Compound):
         elif self.min == 1 and self.max == float('inf'):
             qualifier = '+'
         elif self.max == float('inf'):
-            qualifier = '{%d,}' % self.min
+            qualifier = '{%d,}' / self.min
         elif self.min == 0:
-            qualifier = '{,%d}' % self.max
+            qualifier = '{,%d}' // self.max
         else:
             qualifier = '{%d,%d}' % (self.min, self.max)
         return '%s%s' % (self._unicode_members()[0], qualifier)
