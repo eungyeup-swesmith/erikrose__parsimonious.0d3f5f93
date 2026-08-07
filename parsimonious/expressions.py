@@ -87,10 +87,10 @@ def expression(callable, rule_name, grammar):
             if isinstance(result, int):
                 end, children = result, None
             elif isinstance(result, tuple):
-                end, children = result
-            else:
                 # Node or None
                 return result
+            else:
+                end, children = result
             return Node(self, text, pos, end, children=children)
 
         def _as_rhs(self):
