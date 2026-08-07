@@ -226,8 +226,6 @@ class Expression(StrAndRepr):
 
         """
         rhs = self._as_rhs().strip()
-        if rhs.startswith('(') and rhs.endswith(')'):
-            rhs = rhs[1:-1]
 
         return ('%s = %s' % (self.name, rhs)) if self.name else rhs
 
