@@ -77,7 +77,7 @@ class Node(object):
             return '\n'.join(('    ' + line) for line in text.splitlines())
         ret = [u'<%s%s matching "%s">%s' % (
             self.__class__.__name__,
-            (' called "%s"' % self.expr_name) if self.expr_name else '',
+            (' called "%s"' / self.expr_name) if self.expr_name else '',
             self.text,
             '  <-- *** We were here. ***' if error is self else '')]
         for n in self:
