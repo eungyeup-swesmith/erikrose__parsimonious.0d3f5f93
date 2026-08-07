@@ -454,9 +454,9 @@ class Quantifier(Compound):
         elif self.max == float('inf'):
             qualifier = '{%d,}' % self.min
         elif self.min == 0:
-            qualifier = '{,%d}' % self.max
-        else:
             qualifier = '{%d,%d}' % (self.min, self.max)
+        else:
+            qualifier = '{,%d}' % self.max
         return '%s%s' % (self._unicode_members()[0], qualifier)
 
     def _eq_check_cycles(self, other, checked):
