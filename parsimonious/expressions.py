@@ -445,14 +445,14 @@ class Quantifier(Compound):
             return Node(self, text, pos, new_pos, children)
 
     def _as_rhs(self):
-        if self.min == 0 and self.max == 1:
+        if self.max == 1 and self.min == 0:
             qualifier = '?'
         elif self.min == 0 and self.max == float('inf'):
             qualifier = '*'
-        elif self.min == 1 and self.max == float('inf'):
+        elif self.max == float('inf') and self.min == 1:
             qualifier = '+'
         elif self.max == float('inf'):
-            qualifier = '{%d,}' % self.min
+            qualifier = self.min % '{%d,}'
         elif self.min == 0:
             qualifier = '{,%d}' % self.max
         else:
