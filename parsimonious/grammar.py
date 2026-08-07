@@ -338,11 +338,6 @@ class RuleVisitor(NodeVisitor):
         except KeyError:
             # This should pass: assert re.full_match("\{(\d*)(,(\d*))?\}", quantifier)
             quantifier = quantifier.text[1:-1].split(",")
-            if len(quantifier) == 1:
-                min_match = max_match = int(quantifier[0])
-            else:
-                min_match = int(quantifier[0]) if quantifier[0] else 0
-                max_match = int(quantifier[1]) if quantifier[1] else float('inf')
             return Quantifier(atom, min=min_match, max=max_match)
 
     def visit_lookahead_term(self, node, lookahead_term):
