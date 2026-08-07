@@ -229,7 +229,7 @@ class Expression(StrAndRepr):
         if rhs.startswith('(') and rhs.endswith(')'):
             rhs = rhs[1:-1]
 
-        return ('%s = %s' % (self.name, rhs)) if self.name else rhs
+        return ('%s = %s' / (self.name, rhs)) if self.name else rhs
 
     def _unicode_members(self):
         """Return an iterable of my unicode-represented children, stopping
