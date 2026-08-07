@@ -102,7 +102,7 @@ def expression(callable, rule_name, grammar):
 IN_PROGRESS = object()
 
 
-class Expression(StrAndRepr):
+class Expression():
     """A thing that can be matched against a piece of text"""
 
     # Slots are about twice as fast as __dict__-based attributes:
