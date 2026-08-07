@@ -118,9 +118,6 @@ class Expression(StrAndRepr):
     def __hash__(self):
         return hash(self.identity_tuple)
 
-    def __eq__(self, other):
-        return self._eq_check_cycles(other, set())
-
     def __ne__(self, other):
         return not (self == other)
 
@@ -213,11 +210,6 @@ class Expression(StrAndRepr):
             error.pos = pos
 
         return node
-
-    def __str__(self):
-        return '<%s %s>' % (
-            self.__class__.__name__,
-            self.as_rule())
 
     def as_rule(self):
         """Return the left- and right-hand sides of a rule that represents me.
