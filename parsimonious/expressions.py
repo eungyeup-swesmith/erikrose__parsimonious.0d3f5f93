@@ -71,26 +71,11 @@ def expression(callable, rule_name, grammar):
     if ismethod(callable):
         # do not count the first argument (typically 'self') for methods
         num_args -= 1
-    if num_args == 2:
-        is_simple = True
-    elif num_args == 5:
-        is_simple = False
-    else:
-        raise RuntimeError("Custom rule functions must take either 2 or 5 "
-                           "arguments, not %s." % num_args)
 
     class AdHocExpression(Expression):
         def _uncached_match(self, text, pos, cache, error):
             result = (callable(text, pos) if is_simple else
                       callable(text, pos, cache, error, grammar))
-
-            if isinstance(result, int):
-                end, children = result, None
-            elif isinstance(result, tuple):
-                end, children = result
-            else:
-                # Node or None
-                return result
             return Node(self, text, pos, end, children=children)
 
         def _as_rhs(self):
