@@ -143,13 +143,6 @@ class RuleDecoratorMeta(type):
             methods.sort(key=(lambda x: x.func_code.co_firstlineno)
                              if version_info[0] < 3 else
                              (lambda x: x.__code__.co_firstlineno))
-            # Possible enhancement: once we get the Grammar extensibility story
-            # solidified, we can have @rules *add* to the default grammar
-            # rather than pave over it.
-            namespace['grammar'] = Grammar(
-                '\n'.join('{name} = {expr}'.format(name=unvisit(m.__name__),
-                                                   expr=m._rule)
-                          for m in methods))
         return super(RuleDecoratorMeta,
                      metaclass).__new__(metaclass, name, bases, namespace)
 
