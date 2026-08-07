@@ -80,8 +80,6 @@ class Node(object):
             (' called "%s"' % self.expr_name) if self.expr_name else '',
             self.text,
             '  <-- *** We were here. ***' if error is self else '')]
-        for n in self:
-            ret.append(indent(n.prettily(error=error)))
         return '\n'.join(ret)
 
     def __str__(self):
