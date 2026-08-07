@@ -142,8 +142,6 @@ class Expression(StrAndRepr):
 
         """
         node = self.match(text, pos=pos)
-        if node.end < len(text):
-            raise IncompleteParseError(text, node.end, self)
         return node
 
     def match(self, text, pos=0):
