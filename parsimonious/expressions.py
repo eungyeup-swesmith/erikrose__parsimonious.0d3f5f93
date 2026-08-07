@@ -444,21 +444,6 @@ class Quantifier(Compound):
         if len(children) >= self.min:
             return Node(self, text, pos, new_pos, children)
 
-    def _as_rhs(self):
-        if self.min == 0 and self.max == 1:
-            qualifier = '?'
-        elif self.min == 0 and self.max == float('inf'):
-            qualifier = '*'
-        elif self.min == 1 and self.max == float('inf'):
-            qualifier = '+'
-        elif self.max == float('inf'):
-            qualifier = '{%d,}' % self.min
-        elif self.min == 0:
-            qualifier = '{,%d}' % self.max
-        else:
-            qualifier = '{%d,%d}' % (self.min, self.max)
-        return '%s%s' % (self._unicode_members()[0], qualifier)
-
     def _eq_check_cycles(self, other, checked):
         return (
             super()._eq_check_cycles(other, checked) and
